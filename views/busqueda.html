@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />	
+    <title>Búsqueda anticipada</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@unocss/reset/tailwind.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@unocss/runtime"></script>	
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Header con barra de búsqueda estilo Mercadona -->
+    <header class="bg-green-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <!-- Logo y título -->
+            <div class="flex items-center justify-between mb-4">
+                <h1 class="text-white text-2xl font-bold">🛒 Mi Tienda</h1>
+            </div>
+            
+            <!-- Barra de búsqueda -->
+            <div class="relative max-w-2xl mx-auto">
+                <div class="flex items-center bg-white rounded-full shadow-md overflow-hidden">
+                    <!-- Icono de búsqueda -->
+                    <div class="pl-4 pr-2">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Input de búsqueda -->
+                    <input 
+                        type="text" 
+                        id="input-busqueda"
+                        placeholder="Buscar en Mi Tienda..."
+                        class="flex-1 py-3 px-2 text-gray-700 focus:outline-none text-lg"
+                        autocomplete="off"
+                    >
+                    
+                    <!-- Botón limpiar (oculto por defecto) -->
+                    <button 
+                        id="btn-limpiar"
+                        class="hidden pr-4 text-gray-400 hover:text-gray-600"
+                    >
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Área de resultados -->
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Mensaje inicial -->
+        <div id="mensaje-inicial" class="text-center py-12">
+            <div class="text-6xl mb-4">🔍</div>
+            <h2 class="text-2xl font-semibold text-gray-700 mb-2">Busca productos</h2>
+            <p class="text-gray-500">Escribe al menos 3 caracteres para comenzar la búsqueda</p>
+        </div>
+        
+        <!-- Mensaje de cargando -->
+        <div id="cargando" class="hidden text-center py-12">
+            <div class="animate-spin text-6xl mb-4">⏳</div>
+            <p class="text-gray-500">Buscando productos...</p>
+        </div>
+        
+        <!-- Contador de resultados -->
+        <div id="contador-resultados" class="hidden">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <p class="text-gray-600 text-lg">
+                    Se encontraron <span id="num-resultados" class="font-bold text-green-600 text-2xl">0</span> productos
+                    para "<span id="texto-busqueda" class="font-semibold"></span>"
+                </p>
+            </div>
+        </div>
+        
+        <!-- Sin resultados -->
+        <div id="sin-resultados" class="hidden text-center py-12">
+            <div class="text-6xl mb-4">😕</div>
+            <h2 class="text-2xl font-semibold text-gray-700 mb-2">No se encontraron productos</h2>
+            <p class="text-gray-500">Intenta con otros términos de búsqueda</p>
+        </div>
+        
+        <!-- Contenedor para tarjetas de productos -->
+        <div id="tarjetas" class="hidden mt-8 flex flex-wrap justify-center gap-6">
+            <!-- Aquí se insertarán las tarjetas clonadas -->
+        </div>
+    </main>
+
+    <!-- Template de tarjeta de producto -->
+    <template id="plantilla">
+        <!-- Tarjeta producto -->
+        <div class="max-w-sm rounded overflow-hidden bg-white w-64 hover:shadow-lg transition-shadow">
+            <img class="w-10/12 h-48 object-contain bg-gray-100 mx-auto mt-4" 
+                 data-img
+                 src="" 
+                 alt="">
+            <div class="px-6 py-4">
+                <div class="mb-2 text-sm font-medium text-gray-800" data-texto1></div>
+                <div class="text-xs text-gray-500 mb-2" data-texto2></div>
+                <div class="text-lg font-bold text-green-600" data-precio></div>
+            </div>
+            <div class="px-6 pb-4 text-center">
+                <span class="w-full inline-block rounded-full px-3 py-2 text-sm text-yellow-800 
+                             border border-yellow-600 hover:bg-yellow-200 cursor-pointer transition-colors">
+                    Añadir al carro
+                </span>
+            </div>
+        </div>
+    </template>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-4 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-400">Práctica 5.3 - Búsqueda anticipada con tarjetas</p>
+        </div>
+    </footer>
+
+    <!-- Script de búsqueda anticipada -->
+    <script src="/static/js/busqueda-anticipada.js"></script>
+</body>
+</html>

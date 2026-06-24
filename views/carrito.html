@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Carrito - Tienda{% endblock %}
+
+{% block extra_css %}
+<style>
+    .cart-item {
+        border: none;
+        border-radius: 8px;
+        transition: all 0.2s;
+        background-color: #fff;
+        margin-bottom: 1rem;
+    }
+
+    .cart-item:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .cart-item-img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        background-color: #f8f9fa;
+        padding: 0.5rem;
+        border-radius: 4px;
+    }
+
+    .cart-summary {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 1.5rem;
+    }
+
+    .price {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #004d40;
+    }
+
+    .original-price {
+        text-decoration: line-through;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .discounted-price {
+        color: #e41e31;
+    }
+
+    .total-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #004d40;
+    }
+
+    .empty-cart {
+        text-align: center;
+        padding: 3rem 1rem;
+    }
+
+    .empty-cart i {
+        font-size: 4rem;
+        color: #666;
+        margin-bottom: 1rem;
+    }
+
+    .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+        transition: all 0.2s;
+    }
+
+    .btn-outline-danger:hover {
+        background-color: #dc3545;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+    .btn-outline-danger i {
+        margin-right: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Mi Carrito</h1>
+
+    {% if productos and productos|length > 0 %}
+        <div class="row">
+            <!-- Lista de productos -->
+            <div class="col-md-8">
+                {% for producto in productos %}
+                <div class="cart-item p-3 d-flex align-items-center">
+                    <img src="{{ producto.imagen | default('/static/img/producto-default.jpg') }}"
+                         class="cart-item-img me-3"
+                         alt="{{ producto.nombre }}"
+                         onerror="this.src='/static/img/producto-default.jpg'">
+                    
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h5 class="mb-1">{{ producto.nombre }}</h5>
+                                <p class="mb-1 text-muted">{{ producto.categoria }} - {{ producto.subcategoria }}</p>
+                                {% if producto.tiene_rebaja %}
+                                    <p class="mb-0">
+                                        <span class="original-price me-2">{{ producto.precio }}€</span>
+                                        <span class="price discounted-price">{{ producto.precio_rebajado }}€</span>
+                                    </p>
+                                {% else %}
+                                    <p class="mb-0 price">{{ producto.precio }}€</p>
+                                {% endif %}
+                            </div>
+                            <a href="/carrito/eliminar/{{ producto._id }}" 
+                               class="btn btn-outline-danger btn-sm"
+                               onclick="return confirm('¿Estás seguro de que deseas eliminar este producto del carrito?')">
+                                <i class="bi bi-trash"></i>
+                                Eliminar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Resumen del carrito -->
+            <div class="col-md-4">
+                <div class="cart-summary">
+                    <h4 class="mb-3">Resumen del pedido</h4>
+                    <p class="d-flex justify-content-between mb-2">
+                        <span>Productos:</span>
+                        <span>{{ productos|length }}</span>
+                    </p>
+                    <hr>
+                    <p class="d-flex justify-content-between align-items-center mb-0">
+                        <span class="h5 mb-0">Total:</span>
+                        <span class="total-price">{{ total }}€</span>
+                    </p>
+                    <button class="btn btn-primary w-100 mt-3">
+                        Realizar Pedido
+                    </button>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-cart">
+            <i class="bi bi-cart-x mb-3"></i>
+            <h3>Tu carrito está vacío</h3>
+            <p class="text-muted">¡Añade algunos productos para empezar!</p>
+            <a href="/" class="btn btn-primary mt-2">Ver productos</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

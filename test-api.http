@@ -1,0 +1,71 @@
+### ============================================
+### API RESTful - Productos
+### Usar extensión REST Client de VS Code
+### ============================================
+
+### Variables
+@baseUrl = http://localhost:8000/api
+@contentType = application/json
+
+### ============================================
+### GET - Obtener todos los productos
+### ============================================
+GET {{baseUrl}}/productos
+
+### ============================================
+### GET - Obtener un producto por ID
+### (Cambiar el ID por uno válido de tu BD)
+### ============================================
+GET {{baseUrl}}/productos/6719f538fdfbd218f753f044
+
+### ============================================
+### POST - Añadir un nuevo producto
+### ============================================
+POST {{baseUrl}}/productos
+Content-Type: {{contentType}}
+
+{
+    "categoria": "Bebidas",
+    "subcategoria": "Refrescos",
+    "url_img": "https://ejemplo.com/imagen.jpg",
+    "texto_1": "Coca Cola",
+    "texto_2": "Lata 330ml",
+    "texto_precio": "0,80 €",
+    "precio_euros": 0.80
+}
+
+### ============================================
+### PUT - Actualizar precio de un producto
+### (Cambiar el ID por uno válido de tu BD)
+### ============================================
+PUT {{baseUrl}}/productos/6719f538fdfbd218f753f044
+Content-Type: {{contentType}}
+
+{
+    "precio_euros": 1.50,
+    "texto_precio": "1,50 €"
+}
+
+### ============================================
+### DELETE - Eliminar un producto
+### (Cambiar el ID por uno válido de tu BD)
+### ============================================
+DELETE {{baseUrl}}/productos/6719f538fdfbd218f753f044
+
+### ============================================
+### Pruebas de errores
+### ============================================
+
+### GET - Producto que no existe (404)
+GET {{baseUrl}}/productos/000000000000000000000000
+
+### DELETE - Producto que no existe (404)
+DELETE {{baseUrl}}/productos/000000000000000000000000
+
+### POST - Producto sin campos requeridos (400)
+POST {{baseUrl}}/productos
+Content-Type: {{contentType}}
+
+{
+    "texto_1": "Producto sin categoria"
+}

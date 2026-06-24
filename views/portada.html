@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio - Tienda{% endblock %}
+
+{% block extra_css %}
+<style>
+.card {
+    border: none;
+    border-radius: 8px;
+    transition: transform 0.2s;
+    background-color: #fff;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.card-img-top {
+    height: 200px;
+    object-fit: contain;
+    padding: 1.5rem;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+}
+.card-body {
+    padding: 1rem;
+}
+.card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #2b2b2b;
+}
+.card-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 0.5rem;
+}
+.precio-container {
+    margin-top: 0.5rem;
+    position: relative;
+}
+
+.precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #004d40;
+    margin: 0;
+}
+
+.precio-original {
+    font-size: 1rem;
+    color: #666;
+    text-decoration: line-through;
+    margin: 0;
+}
+
+.precio-rebajado {
+    color: #e41e31;
+    margin: 0;
+}
+
+.badge-oferta {
+    position: absolute;
+    top: -24px;
+    right: 0;
+    background-color: #e41e31;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background-color: #004d40;
+    border-color: #004d40;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: #00695c;
+    border-color: #00695c;
+    transform: translateY(-2px);
+}
+
+/* Estilo para el texto de búsqueda */
+.resultados-busqueda {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+/* Estilos para el cambio de precio (admin) */
+.precio-edit-container {
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 10px;
+}
+
+.precio-edit-container .input-group {
+    margin-bottom: 8px;
+}
+
+.precio-edit-container input {
+    font-weight: bold;
+    text-align: right;
+}
+
+.mensaje-error {
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+{% if admin %}
+<script defer src="/static/js/cambio-precio.js"></script>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if busqueda is defined %}
+    <h1 class="mb-2">Resultados de búsqueda</h1>
+    <p class="resultados-busqueda">
+        {% if productos|length > 0 %}
+            Se encontraron {{ productos|length }} productos para "{{ busqueda }}"
+        {% else %}
+            No se encontraron productos para "{{ busqueda }}"
+        {% endif %}
+    </p>
+{% else %}
+    <h1 class="mb-4">Productos Destacados</h1>
+{% endif %}
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for producto in productos %}
+    <div class="col">
+        <div class="card h-100">
+            <img src="{{ producto.url_img | default('/static/img/producto-default.jpg') }}" 
+                 class="card-img-top" 
+                 alt="{{ producto.texto_1 | default('Producto') }}"
+                 onerror="this.src='/static/img/producto-default.jpg'">
+            <div class="card-body">
+                <p class="card-text">{{ producto.categoria }} - {{ producto.subcategoria }}</p>
+                <h5 class="card-title">{{ producto.texto_1 | default('Producto sin nombre') }}</h5>
+                <p class="card-text">{{ producto.texto_2 | default('Sin descripción disponible') }}</p>
+                <div class="precio-container mb-3">
+                    <p class="precio" id="precio-actual-{{producto._id}}">{{ producto.precio_euros | round(2) }}€</p>
+                </div>
+                <a href="/al_carrito/{{producto._id}}" class="btn btn-primary w-100">Añadir al carrito</a>
+                
+                {% if admin %}
+                <!-- Panel de edición de precio (solo admin) -->
+                <div class="precio-edit-container mt-2">
+                    <label class="form-label small mb-1">Cambiar precio:</label>
+                    <div class="input-group input-group-sm">
+                        <input type="number" 
+                               class="form-control" 
+                               id="input-precio-{{producto._id}}"
+                               value="{{ producto.precio_euros | round(2) }}"
+                               step="0.01"
+                               min="0">
+                        <span class="input-group-text">€</span>
+                    </div>
+                    <button class="btn btn-warning btn-sm w-100 btn-cambiar-precio"
+                            data-producto-id="{{producto._id}}">
+                        <i class="bi bi-check-lg me-1"></i>Guardar
+                    </button>
+                    <div class="mensaje-error text-danger d-none" id="mensaje-error-{{producto._id}}"></div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
